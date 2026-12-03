@@ -4,15 +4,10 @@ import static ua.kpi.ircclient.service.IrcClientService.tr;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
 
 public class DatabaseContext implements AutoCloseable {
 
@@ -77,13 +72,6 @@ public class DatabaseContext implements AutoCloseable {
                 setting_value TEXT NOT NULL
             )""";
 
-    private static final String[][] TABLES = {
-            {"connection_profiles", "ConnectionProfiles", CREATE_CONNECTION_PROFILES},
-            {"channels", "Channels", CREATE_CHANNELS},
-            {"message_history", "MessageHistory", CREATE_MESSAGE_HISTORY},
-            {"settings", "Settings", CREATE_SETTINGS}
-    };
-
     private final Connection connection;
 
     public DatabaseContext() {
@@ -97,38 +85,21 @@ public class DatabaseContext implements AutoCloseable {
                 st.execute("PRAGMA foreign_keys = ON");
                 st.execute("PRAGMA busy_timeout = 3000");
             }
+            initSchema();
         } catch (SQLException e) {
             throw new IllegalStateException(tr("Не вдалося відкрити базу даних: {0}", url), e);
         }
     }
 
-    private String findTableName(String... names) throws SQLException {
-        String sql = "SELECT name FROM sqlite_master WHERE type = 'table' AND lower(name) = lower(?)";
-        try (PreparedStatement ps = connection.prepareStatement(sql)) {
-            for (String name : names) {
-                ps.setString(1, name);
-                try (ResultSet rs = ps.executeQuery()) {
-                    if (rs.next()) {
-                        return rs.getString(1);
-                    }
-                }
-            }
+    /** Створює таблиці, яких ще немає в базі (під час першого запуску застосунку). */
+    private void initSchema() throws SQLException {
+        try (Statement st = connection.createStatement()) {
+            st.execute(CREATE_CONNECTION_PROFILES);
+            st.execute(CREATE_CHANNELS);
+            st.execute(CREATE_MESSAGE_HISTORY);
+            st.execute(CREATE_MESSAGE_HISTORY_INDEX);
+            st.execute(CREATE_SETTINGS);
         }
-        return null;
-    }
-
-    private static List<String> columnsOf(Statement st, String table) throws SQLException {
-        List<String> columns = new ArrayList<>();
-        try (ResultSet rs = st.executeQuery("PRAGMA table_info(\"" + table + "\")")) {
-            while (rs.next()) {
-                columns.add(rs.getString("name"));
-            }
-        }
-        return columns;
-    }
-
-    private static String plainName(String name) {
-        return name.replace("_", "").toLowerCase(Locale.ROOT);
     }
 
     public Connection getConnection() {
