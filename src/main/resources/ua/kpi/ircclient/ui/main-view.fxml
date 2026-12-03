@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.CheckMenuItem?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.RadioMenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+    <fx:define>
+        <ToggleGroup fx:id="themeGroup"/>
+        <ToggleGroup fx:id="langGroup"/>
+    </fx:define>
+
+    <top>
+        <MenuBar fx:id="menuBar">
+            <Menu text="Сервер">
+                <MenuItem text="Підключитися…" onAction="#onShowConnect"/>
+                <MenuItem fx:id="disconnectMenuItem" text="Відключитися" onAction="#onDisconnect"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Вихід" onAction="#onExit"/>
+            </Menu>
+            <Menu text="Канал">
+                <MenuItem text="Приєднатися до каналу…" onAction="#onJoinDialog"/>
+                <MenuItem text="Список каналів сервера…" onAction="#onChannelList"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Метадані каналу" onAction="#onMetadata"/>
+                <MenuItem text="Змінити топік…" onAction="#onEditTopic"/>
+                <Menu text="Режим доступу">
+                    <MenuItem text="Публічний" onAction="#onModePublic"/>
+                    <MenuItem text="Приватний (+p)" onAction="#onModePrivate"/>
+                    <MenuItem text="Секретний (+s)" onAction="#onModeSecret"/>
+                </Menu>
+                <SeparatorMenuItem/>
+                <MenuItem text="Експорт історії у файл…" onAction="#onExportHistory"/>
+                <MenuItem text="Закрити вкладку"  onAction="#onCloseBuffer"/>
+            </Menu>
+            <Menu text="Вигляд">
+                <RadioMenuItem fx:id="themeLightItem" text="Світла тема" toggleGroup="$themeGroup"
+                               onAction="#onThemeLight"/>
+                <RadioMenuItem fx:id="themeDarkItem" text="Темна тема" toggleGroup="$themeGroup"
+                               onAction="#onThemeDark"/>
+                <Menu text="Мова">
+                    <RadioMenuItem fx:id="langUkItem" text="Українська" toggleGroup="$langGroup"
+                                   selected="true" onAction="#onLangUk"/>
+                    <RadioMenuItem fx:id="langEnItem" text="English" toggleGroup="$langGroup"
+                                   onAction="#onLangEn"/>
+                </Menu>
+                <SeparatorMenuItem/>
+                <CheckMenuItem fx:id="showMembersItem" text="Список учасників" selected="true"
+                               onAction="#onToggleMembers"/>
+                <CheckMenuItem fx:id="commandHintsItem" text="Показувати IRC-команду дії"
+                               onAction="#onToggleCommandHints"/>
+            </Menu>
+            <Menu text="Довідка">
+                <MenuItem text="Команди" onAction="#onHelp"/>
+                <MenuItem text="Про програму" onAction="#onAbout"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <center>
+        <SplitPane fx:id="splitPane" dividerPositions="0.19, 0.83">
+            <VBox styleClass="sidebar" minWidth="170" prefWidth="210" maxWidth="320">
+                <HBox styleClass="sidebar-header" alignment="CENTER_LEFT" spacing="8">
+                    <Region fx:id="statusDot" styleClass="status-dot, offline"/>
+                    <Label fx:id="serverLabel" styleClass="server-label" text="Не підключено"/>
+                </HBox>
+                <ListView fx:id="bufferList" styleClass="buffer-list" VBox.vgrow="ALWAYS"/>
+                <Button styleClass="sidebar-button" text="+  Новий канал" maxWidth="Infinity"
+                        onAction="#onJoinDialog"/>
+                <Button styleClass="sidebar-button" text="Підключення…" maxWidth="Infinity"
+                        onAction="#onShowConnect"/>
+            </VBox>
+
+            <StackPane>
+                <VBox fx:id="chatPane">
+                    <HBox styleClass="chat-header" alignment="CENTER_LEFT">
+                        <Label fx:id="bufferTitleLabel" styleClass="buffer-title" minWidth="-Infinity"/>
+                        <Label fx:id="topicLabel" styleClass="topic" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        <Label fx:id="modesLabel" styleClass="modes" minWidth="-Infinity"/>
+                    </HBox>
+                    <ListView fx:id="messageList" styleClass="message-list" VBox.vgrow="ALWAYS"
+                              focusTraversable="false"/>
+                    <HBox styleClass="input-bar" alignment="CENTER_LEFT">
+                        <Label fx:id="nickLabel" styleClass="nick-label" minWidth="-Infinity"
+                               onMouseClicked="#onNickLabelClicked"/>
+                        <TextField fx:id="inputField" styleClass="chat-input" HBox.hgrow="ALWAYS"
+                                   onAction="#onSend" promptText="Повідомлення або команда (/help)"/>
+                        <Button fx:id="sendButton" styleClass="primary" text="Надіслати" minWidth="-Infinity"
+                                onAction="#onSend"/>
+                    </HBox>
+                </VBox>
+
+                <StackPane fx:id="connectOverlay" styleClass="overlay">
+                    <VBox styleClass="connect-card" maxWidth="460" maxHeight="-Infinity">
+                        <Label styleClass="card-title" text="Підключення до IRC-сервера"/>
+                        <Label styleClass="card-subtitle" wrapText="true"
+                               text="Вкажіть адресу й порт сервера, тип з'єднання та нікнейм."/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="profileCombo" promptText="Збережені профілі підключення"
+                                      maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="deleteProfileButton" text="Видалити" minWidth="-Infinity"
+                                    disable="true" onAction="#onDeleteProfile"/>
+                        </HBox>
+
+                        <GridPane hgap="12" vgap="9">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="130"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Label text="Сервер" GridPane.rowIndex="0"/>
+                            <TextField fx:id="hostField" text="irc.libera.chat"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                            <Label text="Порт" GridPane.rowIndex="1"/>
+                            <HBox spacing="14" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <TextField fx:id="portField" text="6697" prefWidth="90"/>
+                                <CheckBox fx:id="tlsCheckBox" text="Шифрування TLS" selected="true"/>
+                            </HBox>
+                            <Label text="Нікнейм" GridPane.rowIndex="2"/>
+                            <TextField fx:id="nickField" promptText="наприклад, arsenii"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                            <Label text="Ім'я користувача" GridPane.rowIndex="3"/>
+                            <TextField fx:id="usernameField" promptText="за замовчуванням - нікнейм"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                            <Label text="Справжнє ім'я" GridPane.rowIndex="4"/>
+                            <TextField fx:id="realNameField" promptText="необов'язково"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                            <Label text="Пароль (SASL)" GridPane.rowIndex="5"/>
+                            <PasswordField fx:id="passwordField" promptText="якщо нікнейм зареєстровано"
+                                           GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                        </GridPane>
+
+                        <Label fx:id="connectErrorLabel" styleClass="form-error" wrapText="true"
+                               visible="false" managed="false"/>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Button text="Скасувати" onAction="#onHideConnect"/>
+                            <Button fx:id="connectButton" styleClass="primary" text="Підключитися"
+                                    onAction="#onConnect"/>
+                        </HBox>
+                    </VBox>
+                </StackPane>
+            </StackPane>
+
+            <VBox fx:id="membersPane" styleClass="members" minWidth="150" prefWidth="190" maxWidth="300">
+                <Label fx:id="memberCountLabel" styleClass="members-header"/>
+                <ListView fx:id="memberList" styleClass="member-list" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+            <Label fx:id="statusLabel" text="Не підключено"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="languageButton" styleClass="lang-button" text="English" onAction="#onToggleLanguage"/>
+        </HBox>
+    </bottom>
+</BorderPane>
