@@ -1,0 +1,46 @@
+.root,
+.context-menu,
+.tooltip {
+    -fx-font-family: "Consolas", "Cascadia Mono", "DejaVu Sans Mono", monospace;
+
+    -c-bg: #040a05;
+    -c-sidebar: #07110a;
+    -c-header: #0a160c;
+    -c-panel: #0b170d;
+    -c-input: #020603;
+    -c-hover: #0b1a0e;
+    -c-border: #17361d;
+    -c-overlay: rgba(0, 0, 0, 0.65);
+    -c-scroll: #1e4a27;
+
+    -c-text: #b6f5c0;
+    -c-title: #3dff6e;
+    -c-muted: #4e8a5a;
+    -c-channel: #5cff8a;
+
+    -c-accent: #00c853;
+    -c-accent-soft: #0f2b16;
+    -c-on-accent: #001a08;
+
+    -c-online: #00ff41;
+    -c-warning: #d8e03a;
+    -c-join: #00e040;
+    -c-part: #7fb07f;
+    -c-error: #ff5252;
+    -c-topic: #66e0c2;
+    -c-info: #4fa060;
+    -c-notice: #d8e03a;
+    -c-action: #9cff57;
+    -c-highlight: #12331a;
+    -c-op: #b6ff00;
+    -c-voice: #5cffd2;
+
+    -c-nick0: #00ff41;
+    -c-nick1: #9cff57;
+    -c-nick2: #4dffd2;
+    -c-nick3: #c6ff00;
+    -c-nick4: #00e5a0;
+    -c-nick5: #7dff9a;
+    -c-nick6: #3ddc84;
+    -c-nick7: #e0ff70;
+}
