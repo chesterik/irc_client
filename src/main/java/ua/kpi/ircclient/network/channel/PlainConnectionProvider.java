@@ -11,9 +11,6 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 
-/**
- * Конкретна фабрика для незашифрованого з'єднання.
- */
 public class PlainConnectionProvider implements IConnectionProvider {
 
     @Override

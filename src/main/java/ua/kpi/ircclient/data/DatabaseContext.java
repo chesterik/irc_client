@@ -91,7 +91,6 @@ public class DatabaseContext implements AutoCloseable {
         }
     }
 
-    /** Створює таблиці, яких ще немає в базі (під час першого запуску застосунку). */
     private void initSchema() throws SQLException {
         try (Statement st = connection.createStatement()) {
             st.execute(CREATE_CONNECTION_PROFILES);

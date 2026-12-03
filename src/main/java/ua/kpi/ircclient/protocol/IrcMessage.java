@@ -21,10 +21,6 @@ public class IrcMessage {
         this.params = Collections.unmodifiableList(params);
     }
 
-    public String getRaw() {
-        return raw;
-    }
-
     public String getPrefix() {
         return prefix;
     }

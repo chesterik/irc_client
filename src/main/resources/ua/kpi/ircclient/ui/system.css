@@ -507,7 +507,6 @@
     -fx-font-size: 12px;
 }
 
-/* кнопка перемикання мови */
 .lang-button {
     -fx-background-color: transparent;
     -fx-border-color: -c-border;

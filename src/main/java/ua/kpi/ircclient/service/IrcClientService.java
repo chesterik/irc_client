@@ -368,14 +368,12 @@ public class IrcClientService {
         if (e instanceof SSLHandshakeException) {
             String message = e.getMessage() == null ? "" : e.getMessage();
             if (message.contains("PKIX") || message.contains("certificate") || message.contains("No subject")) {
-                return tr("Сертифікат сервера {0} не пройшов перевірку. З'єднання небезпечне", host);
+                return tr("Сертифікат сервера {0} не пройшов перевірку.", host);
             }
-            return tr("Не вдалося встановити TLS-з'єднання з {0}:{1}. Можливо, цей порт не підтримує TLS (зазвичай "
-                    + "TLS - 6697)", host, port);
+            return tr("Не вдалося встановити TLS-з'єднання з {0}:{1}. Можливо, цей порт не підтримує TLS", host, port);
         }
         if (e instanceof SSLException) {
-            return tr("Помилка TLS під час підключення до {0}:{1}. Можливо, порт не підтримує шифрування (зазвичай "
-                    + "TLS - 6697, без шифрування - 6667)", host, port);
+            return tr("Помилка TLS під час підключення до {0}:{1}. Можливо, порт не підтримує шифрування", host, port);
         }
         return tr("Помилка мережі: {0}", (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()));
     }
@@ -644,7 +642,7 @@ public class IrcClientService {
             case "324" -> {
                 List<String> params = message.getParams();
                 if (params.size() >= 3) {
-                    saveChannel(params.get(1), null, String.join(" ", params.subList(2, params.size())), null);
+                    saveChannel(params.get(1), null, params.get(2), null);
                 }
             }
             case "PRIVMSG", "NOTICE" -> handleChatMessage(message);

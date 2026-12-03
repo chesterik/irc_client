@@ -268,8 +268,7 @@ final class InterfaceSettings {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(tr("Про програму"));
         alert.setHeaderText("Strim");
-        alert.setContentText(tr("Клієнт для IRC-чатів (RFC 1459 / RFC 2812) з підтримкою TLS і SASL.\nКурсова робота "
-                        + "з дисципліни «Технології розроблення програмного забезпечення».\n\nJava {0}, JavaFX, SQLite.",
+        alert.setContentText(tr("Клієнт для IRC-чатів (RFC 1459 / RFC 2812) з підтримкою TLS і SASL.",
                 Runtime.version().feature()));
         styleDialog(alert);
         alert.showAndWait();

@@ -48,7 +48,6 @@ final class MemberPanel {
         memberList.setItems(noMembers);
         memberList.setCellFactory(list -> new ChatCells.MemberCell());
         memberList.setContextMenu(buildMenu());
-        // подвійне клацання - приватний діалог з учасником
         memberList.setOnMouseClicked(e -> {
             if (e.getButton() == MouseButton.PRIMARY && e.getClickCount() == 2) {
                 withMember(this::openQuery);
