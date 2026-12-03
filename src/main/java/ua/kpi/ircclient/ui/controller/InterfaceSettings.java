@@ -192,7 +192,7 @@ final class InterfaceSettings {
 
     private List<String> stylesheets() {
         return List.of(
-                getClass().getResource("/ua/kpi/ircclient/ui/base.css").toExternalForm(),
+                getClass().getResource("/ua/kpi/ircclient/ui/system.css").toExternalForm(),
                 getClass().getResource("/ua/kpi/ircclient/ui/" + theme + ".css").toExternalForm());
     }
 
