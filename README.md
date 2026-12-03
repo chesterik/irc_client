@@ -124,7 +124,7 @@ mvn javafx:run
 
 В IntelliJ IDEA: відкрити папку → **Load Maven Project** → Maven → Plugins → `javafx:run`.
 
-## ⌨️ Керування
+## Керування
 
 | Клавіша | Дія |
 |---|---|
