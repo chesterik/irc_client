@@ -1,9 +1,11 @@
 # Strim (IRC-client)
 
-![Java](https://img.shields.io/badge/Java-25-f89820?logo=openjdk&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-21.0.6-58a6ff)
-![Apache Maven](https://img.shields.io/badge/Maven-build-C71A36?logo=apachemaven&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-3.46.1-003B57?logo=sqlite&logoColor=white)
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-25-f89820?logo=openjdk&logoColor=white" alt="Java">
+  <img src="https://img.shields.io/badge/JavaFX-21.0.6-58a6ff" alt="JavaFX">
+  <img src="https://img.shields.io/badge/Maven-build-C71A36?logo=apachemaven&logoColor=white" alt="Apache Maven">
+  <img src="https://img.shields.io/badge/SQLite-3.46.1-003B57?logo=sqlite&logoColor=white" alt="SQLite">
+</p>
 
 # Ідея
 
@@ -63,7 +65,7 @@ Strim — настільний клієнт для IRC-чатів, де кори
 | `operation` | команди протоколу та їх надсилання |
 | `data` | SQLite: профілі, історія повідомлень |
 
-## 🧩 Шаблони проєктування
+## Шаблони проєктування
 
 | Патерн | Реалізація | Застосування |
 |---|---|---|
@@ -74,7 +76,7 @@ Strim — настільний клієнт для IRC-чатів, де кори
 
 Архітектура взаємодії з IRC-сервером — **Client-Server** через одне постійне TCP/TLS-з'єднання.
 
-## 🛠 Технології
+## Технології
 
 | Технологія | Роль |
 |---|---|
@@ -84,7 +86,7 @@ Strim — настільний клієнт для IRC-чатів, де кори
 | **SQLite** | локальна база (`sqlite-jdbc 3.46.1.3`) |
 | **Maven** | збірка, `javafx-maven-plugin 0.0.8` для запуску |
 
-## 🌐 Взаємодія з сервером
+## Взаємодія з сервером
 
 Клієнт працює з будь-яким IRC-сервером; перевірочний — `irc.libera.chat:6697` (TLS).
 
@@ -104,7 +106,7 @@ Strim — настільний клієнт для IRC-чатів, де кори
 Локальні команди: `/help`, `/export`, `/clear`, `/theme <light|dark>`, `/lang <uk|en>`.
 Повний синтаксис показує `/help`. `//текст` надсилає повідомлення, що починається з `/`.
 
-## 📁 Локальні дані
+## Локальні дані
 
 | Шлях | Призначення |
 |---|---|
@@ -112,7 +114,7 @@ Strim — настільний клієнт для IRC-чатів, де кори
 
 База створюється автоматично під час першого запуску. Паролі в ній не зберігаються.
 
-## 🚀 Збірка та запуск
+## Збірка та запуск
 
 **Вимоги:** JDK 25, Apache Maven (або вбудований в IntelliJ IDEA).
 
@@ -122,7 +124,7 @@ mvn javafx:run
 
 В IntelliJ IDEA: відкрити папку → **Load Maven Project** → Maven → Plugins → `javafx:run`.
 
-## ⌨️ Керування
+## Керування
 
 | Клавіша | Дія |
 |---|---|
@@ -131,7 +133,7 @@ mvn javafx:run
 | подвійний клік по учаснику | відкрити приватний діалог |
 | подвійний клік у списку каналів | приєднатися до каналу |
 
-## 📂 Структура проєкту
+## Структура проєкту
 
 ```
 irc_client/
