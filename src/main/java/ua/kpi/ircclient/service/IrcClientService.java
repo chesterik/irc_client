@@ -458,7 +458,7 @@ public class IrcClientService {
         return sent;
     }
 
-    static List<String> splitByBytes(String text, int maxBytes) {
+    public static List<String> splitByBytes(String text, int maxBytes) {
         List<String> parts = new ArrayList<>();
         StringBuilder current = new StringBuilder();
         int bytes = 0;
