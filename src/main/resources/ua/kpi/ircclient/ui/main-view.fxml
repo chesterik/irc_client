@@ -135,7 +135,7 @@
                                 <CheckBox fx:id="tlsCheckBox" text="Шифрування TLS" selected="true"/>
                             </HBox>
                             <Label text="Нікнейм" GridPane.rowIndex="2"/>
-                            <TextField fx:id="nickField" promptText="наприклад, arsenii"
+                            <TextField fx:id="nickField" promptText="наприклад, noah"
                                        GridPane.columnIndex="1" GridPane.rowIndex="2"/>
                             <Label text="Ім'я користувача" GridPane.rowIndex="3"/>
                             <TextField fx:id="usernameField" promptText="за замовчуванням - нікнейм"

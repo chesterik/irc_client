@@ -741,10 +741,17 @@ public class MainController implements IMessageHandler {
         void run() throws IOException;
     }
 
-    static void runInBackground(String name, Runnable task) {
+    public static void runInBackground(String name, Runnable task) {
         Thread thread = new Thread(task, name);
         thread.setDaemon(true);
         thread.start();
+    }
+
+    public static void addLine(ObservableList<Message> lines, Message message) {
+        lines.add(message);
+        if (lines.size() > MAX_LINES_PER_BUFFER) {
+            lines.remove(0, lines.size() - MAX_LINES_PER_BUFFER);
+        }
     }
 
 
