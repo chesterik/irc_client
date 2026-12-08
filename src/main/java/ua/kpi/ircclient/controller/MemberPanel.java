@@ -1,7 +1,7 @@
-package ua.kpi.ircclient.ui.controller;
+package ua.kpi.ircclient.controller;
 
+import static ua.kpi.ircclient.controller.MainController.key;
 import static ua.kpi.ircclient.service.IrcClientService.tr;
-import static ua.kpi.ircclient.ui.controller.MainController.key;
 
 import ua.kpi.ircclient.service.IrcClientService;
 

@@ -1,12 +1,11 @@
-package ua.kpi.ircclient.ui;
+package ua.kpi.ircclient.controller;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import org.junit.jupiter.api.Test;
 
-import ua.kpi.ircclient.data.Message;
-import ua.kpi.ircclient.ui.controller.MainController;
+import ua.kpi.ircclient.model.Message;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -43,7 +42,7 @@ class MainControllerTest {
         release.countDown();
 
         Path base = Path.of(System.getProperty("project.basedir", System.getProperty("user.dir")));
-        String panel = Files.readString(base.resolve("src/main/java/ua/kpi/ircclient/ui/controller/ConnectionPanel.java"));
+        String panel = Files.readString(base.resolve("src/main/java/ua/kpi/ircclient/controller/ConnectionPanel.java"));
         assertTrue(panel.contains("runInBackground(\"irc-connect\""), "форма підключення використовує фоновий потік");
     }
 

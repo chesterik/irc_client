@@ -2,7 +2,7 @@ package ua.kpi.ircclient.app;
 
 import static ua.kpi.ircclient.service.IrcClientService.tr;
 
-import ua.kpi.ircclient.ui.controller.MainController;
+import ua.kpi.ircclient.controller.MainController;
 
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -20,7 +20,7 @@ import java.io.InputStream;
 public class IrcClientApp extends Application {
 
     public static final String APP_NAME = "Strim";
-    private static final String APP_ICON = "/ua/kpi/ircclient/ui/icon.png";
+    private static final String APP_ICON = "/ua/kpi/ircclient/view/icon.png";
 
     private MainController controller;
 
@@ -30,7 +30,7 @@ public class IrcClientApp extends Application {
 
         controller = new MainController();
         FXMLLoader loader = new FXMLLoader(
-                IrcClientApp.class.getResource("/ua/kpi/ircclient/ui/main-view.fxml"));
+                IrcClientApp.class.getResource("/ua/kpi/ircclient/view/main-view.fxml"));
         loader.setController(controller);
         Parent root;
         try {

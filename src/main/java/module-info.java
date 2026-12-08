@@ -4,8 +4,7 @@ module ircclient {
     requires java.sql;
     requires org.xerial.sqlitejdbc;
 
-    opens ua.kpi.ircclient.ui to javafx.fxml;
-    opens ua.kpi.ircclient.ui.controller to javafx.fxml;
+    opens ua.kpi.ircclient.controller to javafx.fxml;
 
     exports ua.kpi.ircclient.app;
 }

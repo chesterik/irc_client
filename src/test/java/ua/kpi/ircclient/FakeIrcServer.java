@@ -3,7 +3,7 @@ package ua.kpi.ircclient;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import ua.kpi.ircclient.protocol.IrcMessage;
-import ua.kpi.ircclient.ui.IMessageHandler;
+import ua.kpi.ircclient.service.IMessageHandler;
 
 import java.io.BufferedReader;
 import java.io.IOException;

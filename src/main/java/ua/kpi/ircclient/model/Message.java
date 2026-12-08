@@ -1,4 +1,4 @@
-package ua.kpi.ircclient.data;
+package ua.kpi.ircclient.model;
 
 import java.time.LocalDateTime;
 

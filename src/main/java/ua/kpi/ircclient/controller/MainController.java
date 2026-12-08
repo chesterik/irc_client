@@ -1,12 +1,12 @@
-package ua.kpi.ircclient.ui.controller;
+package ua.kpi.ircclient.controller;
 
 import static ua.kpi.ircclient.service.IrcClientService.tr;
 
-import ua.kpi.ircclient.data.Message;
-import ua.kpi.ircclient.data.ServerProfile;
+import ua.kpi.ircclient.model.Message;
+import ua.kpi.ircclient.model.ServerProfile;
 import ua.kpi.ircclient.protocol.IrcMessage;
+import ua.kpi.ircclient.service.IMessageHandler;
 import ua.kpi.ircclient.service.IrcClientService;
-import ua.kpi.ircclient.ui.IMessageHandler;
 
 import javafx.application.Platform;
 import javafx.collections.FXCollections;

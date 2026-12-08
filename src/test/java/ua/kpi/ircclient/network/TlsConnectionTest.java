@@ -7,7 +7,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import ua.kpi.ircclient.FakeIrcServer;
 
-import ua.kpi.ircclient.data.ProfileStore;
+import ua.kpi.ircclient.repository.ProfileStore;
 import ua.kpi.ircclient.service.IrcClientBuilder;
 import ua.kpi.ircclient.service.IrcClientService;
 

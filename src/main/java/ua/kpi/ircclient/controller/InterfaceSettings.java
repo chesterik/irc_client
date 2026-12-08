@@ -1,4 +1,4 @@
-package ua.kpi.ircclient.ui.controller;
+package ua.kpi.ircclient.controller;
 
 import static ua.kpi.ircclient.service.IrcClientService.tr;
 import ua.kpi.ircclient.service.IrcClientService;
@@ -11,6 +11,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Control;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
@@ -22,6 +23,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextInputControl;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ContextMenuEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
@@ -68,6 +71,7 @@ final class InterfaceSettings {
         this.languageButton = languageButton;
         this.themeLightItem = themeLightItem;
         this.themeDarkItem = themeDarkItem;
+        installTextMenu(rootPane);
     }
 
     void loadSavedLanguage() {
@@ -192,8 +196,8 @@ final class InterfaceSettings {
 
     private List<String> stylesheets() {
         return List.of(
-                getClass().getResource("/ua/kpi/ircclient/ui/system.css").toExternalForm(),
-                getClass().getResource("/ua/kpi/ircclient/ui/" + theme + ".css").toExternalForm());
+                getClass().getResource("/ua/kpi/ircclient/view/system.css").toExternalForm(),
+                getClass().getResource("/ua/kpi/ircclient/view/" + theme + ".css").toExternalForm());
     }
 
     void styleDialog(Dialog<?> dialog) {
@@ -212,6 +216,30 @@ final class InterfaceSettings {
         if (owner != null && dialog.getOwner() == null) {
             dialog.initOwner(owner);
         }
+        installTextMenu(dialog.getDialogPane());
+    }
+
+    static void installTextMenu(Node root) {
+        root.addEventFilter(ContextMenuEvent.CONTEXT_MENU_REQUESTED, event -> {
+            Node node = event.getTarget() instanceof Node target ? target : null;
+            while (node != null && !(node instanceof TextInputControl)) {
+                node = node.getParent();
+            }
+            if (node instanceof TextInputControl field) {
+                textMenu(field).show(field, event.getScreenX(), event.getScreenY());
+                event.consume();
+            }
+        });
+    }
+
+    private static ContextMenu textMenu(TextInputControl field) {
+        MenuItem undo = new MenuItem(tr("Скасувати дію"));
+        undo.setDisable(!field.isEditable() || !field.isUndoable());
+        undo.setOnAction(e -> field.undo());
+        MenuItem paste = new MenuItem(tr("Вставити"));
+        paste.setDisable(!field.isEditable() || !Clipboard.getSystemClipboard().hasString());
+        paste.setOnAction(e -> field.paste());
+        return new ContextMenu(undo, paste);
     }
 
     Window window() {

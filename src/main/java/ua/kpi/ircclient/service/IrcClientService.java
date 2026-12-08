@@ -1,9 +1,7 @@
 package ua.kpi.ircclient.service;
 
-import ua.kpi.ircclient.data.Message;
-import ua.kpi.ircclient.data.MessageHistoryStore;
-import ua.kpi.ircclient.data.ProfileStore;
-import ua.kpi.ircclient.data.ServerProfile;
+import ua.kpi.ircclient.model.Message;
+import ua.kpi.ircclient.model.ServerProfile;
 import ua.kpi.ircclient.network.ConnectionManager;
 import ua.kpi.ircclient.network.IConnection;
 import ua.kpi.ircclient.network.IrcServer;
@@ -12,7 +10,8 @@ import ua.kpi.ircclient.network.channel.IConnectionProvider;
 import ua.kpi.ircclient.operation.OperationDispatcher;
 import ua.kpi.ircclient.operation.SingleOperation;
 import ua.kpi.ircclient.protocol.IrcMessage;
-import ua.kpi.ircclient.ui.IMessageHandler;
+import ua.kpi.ircclient.repository.MessageHistoryStore;
+import ua.kpi.ircclient.repository.ProfileStore;
 
 import javax.net.ssl.SSLException;
 import javax.net.ssl.SSLHandshakeException;

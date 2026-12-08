@@ -1,4 +1,4 @@
-package ua.kpi.ircclient.ui.controller;
+package ua.kpi.ircclient.controller;
 
 import static ua.kpi.ircclient.service.IrcClientService.tr;
 
@@ -163,6 +163,7 @@ final class ChannelListWindow {
         toolbar.setAlignment(Pos.CENTER_LEFT);
         VBox root = new VBox(10, toolbar, table, status);
         root.getStyleClass().add("channel-list-window");
+        InterfaceSettings.installTextMenu(root);
         VBox.setVgrow(table, Priority.ALWAYS);
 
         stage = new Stage();

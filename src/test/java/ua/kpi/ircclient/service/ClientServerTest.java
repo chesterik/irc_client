@@ -6,10 +6,10 @@ import org.junit.jupiter.api.Test;
 
 import ua.kpi.ircclient.FakeIrcServer;
 
-import ua.kpi.ircclient.data.Message;
-import ua.kpi.ircclient.data.MessageHistoryStore;
-import ua.kpi.ircclient.data.ProfileStore;
-import ua.kpi.ircclient.data.ServerProfile;
+import ua.kpi.ircclient.model.Message;
+import ua.kpi.ircclient.model.ServerProfile;
+import ua.kpi.ircclient.repository.MessageHistoryStore;
+import ua.kpi.ircclient.repository.ProfileStore;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;

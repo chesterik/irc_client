@@ -1,4 +1,6 @@
-package ua.kpi.ircclient.data;
+package ua.kpi.ircclient.repository;
+
+import ua.kpi.ircclient.model.ServerProfile;
 
 import static ua.kpi.ircclient.service.IrcClientService.tr;
 

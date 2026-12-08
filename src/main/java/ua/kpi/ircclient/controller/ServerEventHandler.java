@@ -1,23 +1,23 @@
-package ua.kpi.ircclient.ui.controller;
+package ua.kpi.ircclient.controller;
 
+import static ua.kpi.ircclient.controller.ChatCells.FULL_DATE_FORMAT;
+import static ua.kpi.ircclient.controller.ChatCells.ctcpBody;
+import static ua.kpi.ircclient.controller.ChatCells.formatDuration;
+import static ua.kpi.ircclient.controller.ChatCells.formatEpoch;
+import static ua.kpi.ircclient.controller.ChatCells.isAction;
+import static ua.kpi.ircclient.controller.ChatCells.isCtcp;
+import static ua.kpi.ircclient.controller.ChatCells.reasonSuffix;
+import static ua.kpi.ircclient.controller.ChatCells.stripFormatting;
+import static ua.kpi.ircclient.controller.ChatCells.userHost;
+import static ua.kpi.ircclient.controller.MainController.SYS_ERROR;
+import static ua.kpi.ircclient.controller.MainController.SYS_INFO;
+import static ua.kpi.ircclient.controller.MainController.SYS_JOIN;
+import static ua.kpi.ircclient.controller.MainController.SYS_PART;
+import static ua.kpi.ircclient.controller.MainController.SYS_TOPIC;
+import static ua.kpi.ircclient.controller.MainController.key;
 import static ua.kpi.ircclient.service.IrcClientService.tr;
-import static ua.kpi.ircclient.ui.controller.ChatCells.FULL_DATE_FORMAT;
-import static ua.kpi.ircclient.ui.controller.ChatCells.ctcpBody;
-import static ua.kpi.ircclient.ui.controller.ChatCells.formatDuration;
-import static ua.kpi.ircclient.ui.controller.ChatCells.formatEpoch;
-import static ua.kpi.ircclient.ui.controller.ChatCells.isAction;
-import static ua.kpi.ircclient.ui.controller.ChatCells.isCtcp;
-import static ua.kpi.ircclient.ui.controller.ChatCells.reasonSuffix;
-import static ua.kpi.ircclient.ui.controller.ChatCells.stripFormatting;
-import static ua.kpi.ircclient.ui.controller.ChatCells.userHost;
-import static ua.kpi.ircclient.ui.controller.MainController.SYS_ERROR;
-import static ua.kpi.ircclient.ui.controller.MainController.SYS_INFO;
-import static ua.kpi.ircclient.ui.controller.MainController.SYS_JOIN;
-import static ua.kpi.ircclient.ui.controller.MainController.SYS_PART;
-import static ua.kpi.ircclient.ui.controller.MainController.SYS_TOPIC;
-import static ua.kpi.ircclient.ui.controller.MainController.key;
 
-import ua.kpi.ircclient.data.Message;
+import ua.kpi.ircclient.model.Message;
 import ua.kpi.ircclient.protocol.IrcMessage;
 import ua.kpi.ircclient.service.IrcClientService;
 

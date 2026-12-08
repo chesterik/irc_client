@@ -1,4 +1,4 @@
-package ua.kpi.ircclient.ui;
+package ua.kpi.ircclient.service;
 
 import ua.kpi.ircclient.protocol.IrcMessage;
 

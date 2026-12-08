@@ -3,19 +3,14 @@ package ua.kpi.ircclient.service;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-import ua.kpi.ircclient.data.DatabaseContext;
+import ua.kpi.ircclient.repository.DatabaseContext;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.PreparedStatement;
-import java.util.Locale;
-import java.util.ResourceBundle;
-import java.util.Set;
-import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -43,7 +38,7 @@ class InterfaceTest {
      */
     @Test
     void connectionFormHasDefaultValues() throws IOException {
-        String fxml = Files.readString(BASE.resolve("src/main/resources/ua/kpi/ircclient/ui/main-view.fxml"));
+        String fxml = Files.readString(BASE.resolve("src/main/resources/ua/kpi/ircclient/view/main-view.fxml"));
         assertTrue(element(fxml, "hostField").contains("text=\"irc.libera.chat\""));
         assertTrue(element(fxml, "portField").contains("text=\"6697\""));
         assertTrue(element(fxml, "tlsCheckBox").contains("selected=\"true\""));

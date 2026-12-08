@@ -1,11 +1,11 @@
-package ua.kpi.ircclient.ui.controller;
+package ua.kpi.ircclient.controller;
 
+import static ua.kpi.ircclient.controller.MainController.SYSTEM;
+import static ua.kpi.ircclient.controller.MainController.SYS_ERROR;
+import static ua.kpi.ircclient.controller.MainController.SYS_JOIN;
+import static ua.kpi.ircclient.controller.MainController.SYS_PART;
+import static ua.kpi.ircclient.controller.MainController.SYS_TOPIC;
 import static ua.kpi.ircclient.service.IrcClientService.tr;
-import static ua.kpi.ircclient.ui.controller.MainController.SYSTEM;
-import static ua.kpi.ircclient.ui.controller.MainController.SYS_ERROR;
-import static ua.kpi.ircclient.ui.controller.MainController.SYS_JOIN;
-import static ua.kpi.ircclient.ui.controller.MainController.SYS_PART;
-import static ua.kpi.ircclient.ui.controller.MainController.SYS_TOPIC;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.ContextMenu;
@@ -16,7 +16,7 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
-import ua.kpi.ircclient.data.Message;
+import ua.kpi.ircclient.model.Message;
 import ua.kpi.ircclient.protocol.IrcMessage;
 import ua.kpi.ircclient.service.IrcClientService;
 
