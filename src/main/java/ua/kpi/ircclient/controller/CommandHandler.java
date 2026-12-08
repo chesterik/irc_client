@@ -1,15 +1,15 @@
-package ua.kpi.ircclient.ui.controller;
+package ua.kpi.ircclient.controller;
 
+import static ua.kpi.ircclient.controller.ChatCells.FULL_DATE_FORMAT;
+import static ua.kpi.ircclient.controller.ChatCells.ctcpBody;
+import static ua.kpi.ircclient.controller.ChatCells.isAction;
+import static ua.kpi.ircclient.controller.ChatCells.stripFormatting;
+import static ua.kpi.ircclient.controller.ConnectionPanel.parsePort;
+import static ua.kpi.ircclient.controller.MainController.SYSTEM;
+import static ua.kpi.ircclient.controller.MainController.SYS_INFO;
 import static ua.kpi.ircclient.service.IrcClientService.tr;
-import static ua.kpi.ircclient.ui.controller.ChatCells.FULL_DATE_FORMAT;
-import static ua.kpi.ircclient.ui.controller.ChatCells.ctcpBody;
-import static ua.kpi.ircclient.ui.controller.ChatCells.isAction;
-import static ua.kpi.ircclient.ui.controller.ChatCells.stripFormatting;
-import static ua.kpi.ircclient.ui.controller.ConnectionPanel.parsePort;
-import static ua.kpi.ircclient.ui.controller.MainController.SYSTEM;
-import static ua.kpi.ircclient.ui.controller.MainController.SYS_INFO;
 
-import ua.kpi.ircclient.data.Message;
+import ua.kpi.ircclient.model.Message;
 import ua.kpi.ircclient.service.IrcClientService;
 
 import javafx.application.Platform;
@@ -847,7 +847,7 @@ final class CommandHandler {
         return buffer.replaceAll("[\\\\/:*?\"<>|]", "_") + "_" + LocalDate.now() + ".txt";
     }
 
-    private static String exportLine(Message m) {
+    static String exportLine(Message m) {
         String time = m.getSentAt() == null ? "" : "[" + m.getSentAt().format(EXPORT_TIME_FORMAT) + "] ";
         String body;
         if (SYSTEM.equals(m.getType())) {

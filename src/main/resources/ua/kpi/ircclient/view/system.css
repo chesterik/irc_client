@@ -258,6 +258,10 @@
     -fx-background-color: -c-hover;
 }
 
+.message-list .list-cell:filled:selected {
+    -fx-background-color: -c-accent-soft;
+}
+
 .msg-row {
     -fx-spacing: 12;
     -fx-alignment: top-left;

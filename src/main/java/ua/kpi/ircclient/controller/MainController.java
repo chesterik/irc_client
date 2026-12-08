@@ -13,6 +13,11 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
@@ -25,6 +30,8 @@ import java.util.*;
 public class MainController implements IMessageHandler {
 
     private static final int MAX_LINES_PER_BUFFER = 1000;
+
+    private static final KeyCombination COPY_KEYS = new KeyCodeCombination(KeyCode.C, KeyCombination.SHORTCUT_DOWN);
 
     static final String SYSTEM = "SYSTEM";
     static final String SYS_INFO = "*";
@@ -122,6 +129,14 @@ public class MainController implements IMessageHandler {
         messageList.setItems(emptyBuffer);
         messageList.setPlaceholder(new Label(tr("Тут з'являться повідомлення")));
         messageList.setCellFactory(list -> new ChatCells.MessageCell(this, list));
+        messageList.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        messageList.setOnKeyPressed(event -> {
+            if (COPY_KEYS.match(event)) {
+                copySelectedMessages();
+                event.consume();
+            }
+        });
+        messageList.setContextMenu(buildMessageMenu());
 
         commandHintsItem.setSelected(commands.isHintsEnabled());
 
@@ -608,6 +623,7 @@ public class MainController implements IMessageHandler {
         connection.refreshTexts();
         messageList.setPlaceholder(new Label(tr("Тут з'являться повідомлення")));
         bufferList.setCellFactory(list -> new ChatCells.BufferCell(this));
+        messageList.setContextMenu(buildMessageMenu());
         members.refreshMenu();
         messageList.refresh();
         channelList.reset();
@@ -745,6 +761,29 @@ public class MainController implements IMessageHandler {
         Thread thread = new Thread(task, name);
         thread.setDaemon(true);
         thread.start();
+    }
+
+    private ContextMenu buildMessageMenu() {
+        MenuItem copy = new MenuItem(tr("Копіювати"));
+        copy.setOnAction(e -> copySelectedMessages());
+        ContextMenu menu = new ContextMenu(copy);
+        menu.setOnShowing(e -> copy.setDisable(messageList.getSelectionModel().isEmpty()));
+        return menu;
+    }
+
+    private void copySelectedMessages() {
+        List<Integer> indices = new ArrayList<>(messageList.getSelectionModel().getSelectedIndices());
+        if (indices.isEmpty()) {
+            return;
+        }
+        Collections.sort(indices);
+        StringJoiner text = new StringJoiner(System.lineSeparator());
+        for (int index : indices) {
+            text.add(CommandHandler.exportLine(messageList.getItems().get(index)));
+        }
+        ClipboardContent content = new ClipboardContent();
+        content.putString(text.toString());
+        Clipboard.getSystemClipboard().setContent(content);
     }
 
     public static void addLine(ObservableList<Message> lines, Message message) {
