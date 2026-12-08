@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Java-25-f89820?logo=openjdk&logoColor=white" alt="Java">
-  <img src="https://img.shields.io/badge/JavaFX-21.0.6-58a6ff" alt="JavaFX">
+  <img src="https://img.shields.io/badge/JavaFX-25-58a6ff" alt="JavaFX">
   <img src="https://img.shields.io/badge/Maven-build-C71A36?logo=apachemaven&logoColor=white" alt="Apache Maven">
   <img src="https://img.shields.io/badge/SQLite-3.46.1-003B57?logo=sqlite&logoColor=white" alt="SQLite">
 </p>
@@ -70,6 +70,7 @@ Strim — настільний клієнт для IRC-чатів: корист�
 - `/me`, NOTICE, кольорові нікнейми, події входу та виходу;
 - довгі повідомлення автоматично розбиваються на частини по словах;
 - історія: під час відкриття вкладки підвантажуються останні 200 повідомлень попередніх сесій;
+- копіювання одного чи кількох повідомлень: Ctrl+C або «Копіювати» в меню правої кнопки;
 - експорт історії вкладки у `.txt` (UTF-8).
 
 ### Керування каналом
@@ -87,19 +88,31 @@ Strim — настільний клієнт для IRC-чатів: корист�
 
 ## Архітектура
 
+Застосунок побудовано за схемою **Model-View-Controller (MVC)**:
+
+| Частина | Що до неї належить |
+|---|---|
+| **View** | ресурси `view`: розмітка `main-view.fxml`, теми CSS |
+| **Controller** | `MainController` і допоміжні класи пакета `controller` |
+| **Model** | дані `model`, сховище `repository`, логіка `service` та шари `protocol`, `operation`, `network` |
+
+Модель не звертається до елементів інтерфейсу: про нові повідомлення та зміну стану вона сповіщає
+через інтерфейс `IMessageHandler`, який реалізує контролер.
+
 Базовий пакет — `ua.kpi.ircclient`:
 
 | Пакет | Вміст |
 |---|---|
 | `app` | точка входу `IrcClientApp` |
-| `ui` | інтерфейс `IMessageHandler`, розмітка та стилі |
-| `ui.controller` | головне вікно: контролер, панелі, команди, обробка відповідей сервера |
-| `service` | `IrcClientService`, `IrcClientBuilder` |
+| `view` (ресурси) | розмітка FXML, теми CSS |
+| `controller` | головне вікно: контролер, панелі, команди, обробка відповідей сервера |
+| `model` | дані: `Message`, `ServerProfile` |
+| `repository` | SQLite: `DatabaseContext`, `ProfileStore`, `MessageHistoryStore` |
+| `service` | `IrcClientService`, `IrcClientBuilder`, `IMessageHandler` |
 | `network` | з'єднання (TCP, TLS), `ConnectionManager`, потік читання |
-| `network.factory` | фабрики з'єднань |
+| `network.channel` | постачальники з'єднань, читачі та записувачі |
 | `protocol` | розбір і обробка IRC-повідомлень |
 | `operation` | команди протоколу та їх надсилання |
-| `data` | SQLite: профілі, історія повідомлень |
 
 ## Шаблони проєктування
 
@@ -107,7 +120,7 @@ Strim — настільний клієнт для IRC-чатів: корист�
 |---|---|---|
 | **Singleton** | `ConnectionManager` | єдине активне з'єднання на застосунок |
 | **Builder** | `IrcClientBuilder` | покрокове створення `IrcClientService` |
-| **Abstract Factory** | `IConnectionFactory`, `PlainConnectionFactory`, `TlsConnectionFactory` | узгоджений набір з'єднання, читача та записувача |
+| **Abstract Factory** | `IConnectionProvider`, `PlainConnectionProvider`, `TlsConnectionProvider` | узгоджений набір з'єднання, читача та записувача |
 | **Template Method** | `IrcMessageProcessor` та нащадки | спільний порядок обробки рядка сервера |
 
 Архітектура взаємодії з IRC-сервером — **Client-Server** через одне постійне TCP/TLS-з'єднання.
@@ -117,7 +130,7 @@ Strim — настільний клієнт для IRC-чатів: корист�
 | Технологія | Роль |
 |---|---|
 | **Java 25** | мова та платформа (`maven.compiler.release=25`) |
-| **JavaFX 21** | графічний інтерфейс (`javafx-controls`, `javafx-fxml`) |
+| **JavaFX 25** | графічний інтерфейс (`javafx-controls`, `javafx-fxml`) |
 | **Java Sockets / SSLSocket** | мережева взаємодія за протоколом IRC |
 | **SQLite** | локальна база (`sqlite-jdbc 3.46.1.3`) |
 | **Maven** | збірка, `javafx-maven-plugin 0.0.8` для запуску |
@@ -157,6 +170,8 @@ Strim — настільний клієнт для IRC-чатів: корист�
 | `Tab` | доповнити нікнейм або команду |
 | подвійний клік по учаснику | відкрити приватний діалог |
 | подвійний клік у списку каналів | приєднатися до каналу |
+| `Shift` / `Ctrl` + клік у стрічці | виділити кілька повідомлень |
+| `Ctrl+C` або права кнопка → «Копіювати» | скопіювати виділені повідомлення |
 
 ## Структура проєкту
 
@@ -165,28 +180,27 @@ irc_client/
 ├── pom.xml
 ├── build-exe.ps1                  # портативна збірка для Windows
 ├── build-linux.sh                 # портативна збірка для Linux
-├── build-linux.ps1                # збірка для Linux з Windows через Docker
-├── docs/                          # документація та скріншот
+├── docs/                          # скріншот
 └── src/
     ├── main/
     │   ├── java/
     │   │   ├── module-info.java
     │   │   └── ua/kpi/ircclient/
     │   │       ├── app/           # точка входу JavaFX
-    │   │       ├── ui/
-    │   │       │   └── controller/  # головне вікно, розділене на частини
+    │   │       ├── controller/    # головне вікно, розділене на частини (Controller)
+    │   │       ├── model/         # дані: повідомлення, профіль (Model)
+    │   │       ├── repository/    # SQLite-сховище
     │   │       ├── service/       # оркестратор клієнта та Builder
-    │   │       ├── network/       # з'єднання та фабрики
+    │   │       ├── network/       # з'єднання та постачальники (channel)
     │   │       ├── protocol/      # IRC-повідомлення
-    │   │       ├── operation/     # команди протоколу
-    │   │       └── data/          # SQLite-сховище
+    │   │       └── operation/     # команди протоколу
     │   └── resources/ua/kpi/ircclient/
-    │       ├── ui/                # main-view.fxml, теми CSS
+    │       ├── view/              # main-view.fxml, теми CSS (View)
     │       └── service/           # messages_en.properties
     └── test/java/ua/kpi/ircclient/  # JUnit-тести нефункціональних вимог
         ├── FakeIrcServer.java     # тестовий IRC-сервер
+        ├── controller/            # головне вікно
         ├── protocol/              # розбір і формування повідомлень
         ├── network/               # TLS
-        ├── service/               # робота з сервером, інтерфейс
-        └── ui/                    # головне вікно
+        └── service/               # робота з сервером, інтерфейс
 ```
