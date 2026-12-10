@@ -78,7 +78,6 @@ final class ConnectionPanel {
             fillForm(profile);
             deleteProfileButton.setDisable(profile == null);
         });
-        // стандартні порти: 6697 - з TLS, 6667 - без шифрування
         tlsCheckBox.selectedProperty().addListener((obs, old, tls) -> {
             String port = portField.getText().trim();
             if (tls && "6667".equals(port)) {

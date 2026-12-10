@@ -345,7 +345,6 @@ final class CommandHandler {
                 .ifPresent(button -> {
                     String channel = normalizeChannel(channelBox.getEditor().getText());
                     String key = keyField.getText();
-                    // пароль каналу в підказці не показуємо
                     String keyHint = key.isEmpty() ? "" : " " + tr("<пароль>");
                     showHint("/join " + channel + keyHint, "JOIN " + channel + keyHint);
                     ui.run(() -> service().joinChannel(channel, key));

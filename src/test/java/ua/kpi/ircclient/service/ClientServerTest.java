@@ -123,7 +123,7 @@ class ClientServerTest {
         client.send("PING :srv");
         assertEquals("PONG :srv", client.expect("PONG"));
 
-        client.send(":" + nick + "!u@h JOIN"); // JOIN без назви каналу
+        client.send(":" + nick + "!u@h JOIN");
         client.send(":alice!a@h PRIVMSG " + nick + " :після помилки");
         await(() -> ui.messages.stream().anyMatch(m -> "після помилки".equals(m.getText())), WAIT, "прийом зупинився");
     }
@@ -157,7 +157,7 @@ class ClientServerTest {
         join(client, "#secret", channelKey);
         client.send(":srv 324 " + nick + " #secret +ntk " + channelKey);
         await(() -> ui.messages.stream().anyMatch(m -> "324".equals(m.getCommand())), WAIT, "немає 324");
-        service.close(); // дані записано у файл бази
+        service.close();
 
         String database = Files.readString(Path.of("irc_client.db"), StandardCharsets.ISO_8859_1);
         assertTrue(database.contains(nick) && database.contains("+ntk"), "профіль і режими каналу збережено");

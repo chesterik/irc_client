@@ -93,7 +93,6 @@ final class InterfaceSettings {
         ui.refreshDynamicTexts();
         boolean english = IrcClientService.language_en.equals(IrcClientService.getLanguage());
         (english ? langEnItem : langUkItem).setSelected(true);
-        // на кнопці підписана мова, на яку вона перемикає
         languageButton.setText(english ? languageName(IrcClientService.language_uk)
                 : languageName(IrcClientService.language_en));
         if (save && !IrcClientService.saveSetting(LANGUAGE_SETTING, IrcClientService.getLanguage())) {

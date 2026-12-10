@@ -116,7 +116,6 @@ public class MainController implements IMessageHandler {
         channelList = new ChannelListWindow(this, settings);
         events = new ServerEventHandler(this, channelList);
         commands = new CommandHandler(this, settings, events, channelList, inputField);
-        // елементи, тексти яких змінюються програмно: їх не перекладає translateInterface
         settings.markDynamic(serverLabel, statusLabel, bufferTitleLabel, topicLabel, modesLabel,
                 nickLabel, memberCountLabel, languageButton, connectButton, connectErrorLabel,
                 langUkItem, langEnItem);
